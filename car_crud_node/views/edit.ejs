@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Mobil</title>
+</head>
+<body>
+    <h1>Edit Data Mobil</h1>
+
+    <form action="/edit/<%= car.id %>" method="POST">
+        <p>Nama Mobil:
+            <input type="text" name="carname" value="<%= car.carname %>">
+        </p>
+
+        <p>Brand:
+            <input type="text" name="carbrand" value="<%= car.carbrand %>">
+        </p>
+
+        <p>Model:
+            <input type="text" name="carmodel" value="<%= car.carmodel %>">
+        </p>
+
+        <p>Harga:
+            <input type="text" name="carprice" value="<%= car.carprice %>">
+        </p>
+
+        <button type="submit">Update</button>
+    </form>
+
+    <br>
+    <a href="/">Kembali</a>
+</body>
+</html>

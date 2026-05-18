@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Data</title>
+</head>
+<body>
+    <h1>Data Mobil</h1>
+    <form method="GET" action="/">
+        <input type="text" name="search" placeholder="Cari mobil...">
+        <button type="submit">Search</button>
+    </form>
+
+    <br>
+
+
+    <a href="/add">+ Tambah Data</a>
+    <br><br>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Nama Mobil</th>
+            <th>Brand</th>
+            <th>Model</th>
+            <th>Harga</th>
+            <th>Aksi</th>
+        </tr>
+
+        <% cars.forEach(car => { %>
+        <tr>
+            <td><%= car.id %></td>
+            <td><%= car.carname %></td>
+            <td><%= car.carbrand %></td>
+            <td><%= car.carmodel %></td>
+            <td><%= car.carprice %></td>
+            <td>
+                <a href="/edit/<%= car.id %>">Edit</a>
+                <a href="/delete/<%= car.id %>" onclick="return confirm('Yakin mau hapus data ini?')">Delete</a>
+            </td>
+        </tr>
+        <% }) %>
+    </table>
+</body>
+</html>
